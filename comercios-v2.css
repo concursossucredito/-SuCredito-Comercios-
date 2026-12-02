@@ -361,3 +361,11 @@ a.merchant{color:inherit;text-decoration:none}a.merchant:hover{color:inherit;tex
  .appDownloadActions{gap:7px!important}
  .appStoreLink.appStoreBadge{width:calc((100vw - 65px)/2)!important;min-width:0!important;height:54px!important;flex:0 1 calc((100vw - 65px)/2)!important}
 }
+
+
+/* Igualar el tamaño PERCIBIDO de los logos: Google Play tiene más margen interno */
+.appDownloadActions .appStoreBadge:nth-child(2) img{
+ transform:scale(1.15,1.30)!important;
+ transform-origin:center!important;
+}
+.appDownloadActions .appStoreBadge{overflow:visible!important}
