@@ -142,3 +142,11 @@ main{display:block;width:min(1160px,calc(100% - 32px));max-width:100%;min-width:
 
 /* Orden de categorías por arrastre */
 .categoryDragHint{margin:12px 0 8px;padding:10px 12px;border-radius:10px;background:#fff8c9;color:#514a19;font-size:12px}.categorySortable{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;cursor:grab;transition:background .15s,border-color .15s,opacity .15s}.categorySortable:active{cursor:grabbing}.categorySortable.isDragging{opacity:.42;border:1px dashed var(--r);background:#fff8c9}.categorySortable.dragOver{border:2px dashed var(--r);background:#fff8e8}.categoryDragHandle{display:flex;align-items:center;justify-content:center;color:#777;font-size:24px;line-height:1;cursor:grab;user-select:none}.categorySortable .categoryActions{display:flex;flex-wrap:wrap;gap:5px}.categorySortable .categoryActions button{padding:7px 9px}@media(max-width:650px){.categorySortable{grid-template-columns:22px minmax(0,1fr);gap:7px}.categorySortable .categoryActions{grid-column:2;justify-content:flex-start}.categoryDragHandle{grid-row:1/3;align-self:stretch}}
+
+.merchantAdminItem{align-items:center}
+.merchantAdminStatus{display:block;margin-top:5px;font-size:11px;font-weight:800}
+.merchantAdminStatus.isActive{color:#287443}
+.merchantAdminStatus.isInactive{color:#a35a16}
+.merchantAdminActions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.merchantAdminActions button{white-space:nowrap}
+@media(max-width:600px){.merchantAdminItem{align-items:flex-start}.merchantAdminActions{flex-direction:column;align-items:stretch}.merchantAdminActions button{width:100%}}
