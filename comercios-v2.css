@@ -339,3 +339,11 @@ a.merchant{color:inherit;text-decoration:none}a.merchant:hover{color:inherit;tex
 .appStoreArrow{margin-left:auto;font-size:15px;color:#ffed00}
 @media(max-width:850px){.appDownload{padding:0 0 20px}.appDownloadInner{display:block;padding:17px;border-radius:15px}.appDownloadCopy h2{font-size:22px}.appDownloadCopy p{font-size:12px}.appDownloadActions{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;gap:8px}.appStoreLink{justify-content:flex-start;min-width:0;padding:10px 9px;gap:7px}.appStoreLink strong{font-size:11px}.appStoreLink small{font-size:7px}.appStoreIcon{width:22px;height:22px;flex:0 0 22px}}
 @media(max-width:360px){.appDownloadActions{grid-template-columns:1fr}.appStoreLink{justify-content:center}}
+
+/* Insignias oficiales de las tiendas para SucreApp */
+.appDownloadActions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex:0 0 auto}
+.appStoreLink.appStoreBadge{display:flex;align-items:center;justify-content:center;min-width:0;width:180px;height:60px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transition:transform .18s}
+.appStoreLink.appStoreBadge:hover{background:transparent;transform:translateY(-2px)}
+.appStoreLink.appStoreBadge img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:850px){.appDownloadActions{display:flex;justify-content:flex-start;gap:8px;margin-top:14px}.appStoreLink.appStoreBadge{width:min(48%,180px);height:58px;padding:0}}
+@media(max-width:360px){.appDownloadActions{display:flex}.appStoreLink.appStoreBadge{width:49%;height:52px}}
