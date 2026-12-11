@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Redirigiendo · Sucrédito</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#fffdf6;color:#1b1a1e;font:16px Inter,Arial,sans-serif;text-align:center}.box{max-width:420px;padding:30px;border:1px solid #e9e3d5;border-radius:18px;background:white}.brand{font-weight:900;letter-spacing:.04em;color:#1b1a1e}.mark{color:#e30613}p{line-height:1.5;color:#625f58}
@@ -20,6 +23,7 @@
  const destination=params.get('to')||'';
  const campaign=params.get('campaign')||'';
  const source=params.get('source')||'otro';
+ status.textContent='Redireccionando…';
  let target;
  try{target=new URL(destination);if(!['http:','https:'].includes(target.protocol)||!campaign)throw Error('invalid')}
  catch{status.textContent='El enlace no es válido. Volvé a la comunicación original.';return}
