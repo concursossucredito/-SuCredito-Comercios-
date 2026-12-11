@@ -150,3 +150,8 @@ main{display:block;width:min(1160px,calc(100% - 32px));max-width:100%;min-width:
 .merchantAdminActions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .merchantAdminActions button{white-space:nowrap}
 @media(max-width:600px){.merchantAdminItem{align-items:flex-start}.merchantAdminActions{flex-direction:column;align-items:stretch}.merchantAdminActions button{width:100%}}
+
+/* Campañas con destino interno o externo */
+#campaignCategoryWrap[hidden],#campaignExternalWrap[hidden]{display:none!important}
+#campaignExternalWrap input{width:100%;min-width:0}
+.campaignForm{align-items:end}
