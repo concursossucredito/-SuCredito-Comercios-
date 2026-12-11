@@ -149,14 +149,19 @@ begin
     'dispositivos', coalesce((select jsonb_agg(jsonb_build_object('nombre',x.nombre,'visitas',x.visitas,'visitantes',x.visitantes) order by x.visitas desc) from (select coalesce(nullif(dispositivo,''),'No identificado') nombre,count(*)::int visitas,count(distinct visitor_id)::int visitantes from public.comercios_analytics_events where created_at>=v_desde and created_at<v_hasta and tipo_evento='page_view' and (v_campana is null or utm_campaign=v_campana) group by 1) x),'[]'::jsonb),
     'navegadores', coalesce((select jsonb_agg(jsonb_build_object('nombre',x.nombre,'visitas',x.visitas) order by x.visitas desc) from (select coalesce(nullif(navegador,''),'No identificado') nombre,count(*)::int visitas from public.comercios_analytics_events where created_at>=v_desde and created_at<v_hasta and (v_campana is null or utm_campaign=v_campana) group by 1) x),'[]'::jsonb),
     'sistemas', coalesce((select jsonb_agg(jsonb_build_object('nombre',x.nombre,'visitas',x.visitas) order by x.visitas desc) from (select coalesce(nullif(sistema_operativo,''),'No identificado') nombre,count(*)::int visitas from public.comercios_analytics_events where created_at>=v_desde and created_at<v_hasta and (v_campana is null or utm_campaign=v_campana) group by 1) x),'[]'::jsonb),
+    'total_clicks', (select count(*)::int from public.comercios_analytics_events e where e.created_at>=v_desde and e.created_at<v_hasta and e.tipo_evento='campaign_click' and (v_campana is null or e.utm_campaign=v_campana)),
     'campaigns', coalesce((
-      select jsonb_agg(jsonb_build_object('campana',p.campana,'origen',p.origen,'visitas',p.visitas,'visitantes',p.visitantes) order by p.visitas desc)
+      select jsonb_agg(jsonb_build_object('campana',p.campana,'origen',p.origen,'visitas',p.visitas,'visitantes',p.visitantes,'clics',p.clics) order by p.visitas desc,p.clics desc)
       from (select coalesce(nullif(utm_campaign,''),'Sin campaña etiquetada') campana,
-        coalesce(nullif(utm_source,''),'Sin origen') origen,count(*)::int visitas,
-        count(distinct visitor_id)::int visitantes from public.comercios_analytics_events
+        coalesce(nullif(utm_source,''),'Sin origen') origen,
+        count(*) filter(where tipo_evento='page_view')::int visitas,
+        count(distinct visitor_id) filter(where tipo_evento='page_view')::int visitantes,
+        count(*) filter(where tipo_evento='campaign_click')::int clics
+        from public.comercios_analytics_events
         where created_at >= v_desde and created_at < v_hasta
-          and tipo_evento='page_view'
-        group by 1,2 order by count(*) desc limit 50) p
+          and tipo_evento in ('page_view','campaign_click')
+          and (v_campana is null or utm_campaign=v_campana)
+        group by 1,2 order by count(*) desc limit 100) p
     ),'[]'::jsonb)
   ) into result
   from public.comercios_analytics_events
