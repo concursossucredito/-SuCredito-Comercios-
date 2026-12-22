@@ -47,5 +47,5 @@
     p.style.setProperty('--drift',((i%2?1:-1)*(18+(i%6)*9))+'px');
     layer.appendChild(p);
   }
-  window.setTimeout(()=>layer.remove(),19000);
+  window.setTimeout(()=>layer.remove(),23000);
 })();
