@@ -5,35 +5,7 @@
   const layer = document.createElement('div');
   layer.id = 'navidadOverlay';
   layer.setAttribute('aria-hidden','true');
-  layer.innerHTML = `
-    <svg class="navidadSanta" viewBox="0 0 420 150" role="presentation">
-      <g stroke="#1b1a1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 105 Q95 126 180 108 L205 92 Q221 83 237 99 L224 116 Q152 139 64 124" fill="none" stroke="#b30d20" stroke-width="12"/>
-        <path d="M45 125 Q120 142 205 122" fill="none" stroke="#d8a52b" stroke-width="5"/>
-        <path d="M70 101 Q92 77 119 91 L143 108" fill="none" stroke="#7a111b" stroke-width="8"/>
-        <path d="M88 84 Q95 56 124 60 L147 84 L136 106 L103 104Z" fill="#e30613"/>
-        <circle cx="118" cy="53" r="18" fill="#f2c49c"/>
-        <path d="M99 48 Q104 22 137 37 L145 48 L111 47Z" fill="#e30613"/>
-        <path d="M101 48 L143 49" stroke="#fff" stroke-width="9"/>
-        <path d="M109 66 Q119 82 135 66" fill="#fff" stroke="#fff" stroke-width="7"/>
-        <circle cx="125" cy="53" r="2.8" fill="#1b1a1e" stroke="none"/>
-        <path d="M145 82 L166 96" stroke="#f2c49c" stroke-width="9"/>
-        <path d="M162 96 L173 89" stroke="#fff" stroke-width="8"/>
-        <path d="M71 108 L60 116 M174 110 L184 116" stroke="#d8a52b" stroke-width="5"/>
-        <path d="M235 95 Q253 76 272 94 L284 107" fill="none" stroke="#6b3423" stroke-width="5"/>
-        <path d="M266 94 L283 76 L300 93 L317 78" fill="none" stroke="#6b3423" stroke-width="5"/>
-        <path d="M283 76 L279 60 M300 93 L310 108" fill="none" stroke="#6b3423" stroke-width="4"/>
-        <circle cx="279" cy="59" r="5" fill="#d8a52b" stroke="none"/>
-        <path d="M290 106 Q312 90 330 106" fill="none" stroke="#6b3423" stroke-width="5"/>
-        <path d="M319 106 L333 91 L347 105" fill="none" stroke="#6b3423" stroke-width="4"/>
-        <path d="M333 91 L331 76 M347 105 L358 116" fill="none" stroke="#6b3423" stroke-width="4"/>
-        <circle cx="331" cy="75" r="5" fill="#d8a52b" stroke="none"/>
-        <path d="M245 115 Q285 132 355 116" fill="none" stroke="#b30d20" stroke-width="6"/>
-        <path d="M354 116 L373 109" fill="none" stroke="#d8a52b" stroke-width="5"/>
-      </g>
-      <g fill="#fff"><circle cx="27" cy="33" r="3"/><circle cx="205" cy="40" r="4"/><circle cx="383" cy="47" r="3"/></g>
-      <text x="185" y="75" font-size="23">✦</text>
-    </svg>`;
+  layer.innerHTML = `<svg class="navidadSanta" viewBox="0 0 620 210" role="presentation"><defs><linearGradient id="sleighRed" x2="1" y2="1"><stop stop-color="#f02b35"/><stop offset="1" stop-color="#9f0718"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M165 112 Q255 52 355 89 Q410 105 465 83" fill="none" stroke="#8b5a2b" stroke-width="3.5" stroke-dasharray="5 5"/><g transform="translate(355 8)" stroke="#613b2a" stroke-width="5"><path d="M30 88 Q49 65 77 77 L105 93 L117 117 Q92 130 69 111 L43 108Z" fill="#a9683d"/><path d="M98 91 Q113 65 130 72 L148 87 L137 103 L111 105Z" fill="#b87949"/><path d="M135 80 Q152 61 169 77 L166 93 L145 99Z" fill="#bd8150"/><path d="M144 72 Q139 47 123 42 M151 73 Q164 49 179 48 M124 44 L115 30 M179 48 L190 35" fill="none"/><path d="M54 108 L47 151 M80 111 L84 151 M112 105 L118 148" fill="none" stroke-width="7"/><path d="M143 82 Q154 70 165 82" fill="none" stroke="#fff" stroke-width="9"/><circle cx="158" cy="84" r="4" fill="#1b1a1e" stroke="none"/><circle cx="174" cy="98" r="8" fill="#d7192d"/><path d="M145 72 Q151 57 166 63 L171 72Z" fill="#e30613"/><path d="M144 72 L171 73" stroke="#fff" stroke-width="6"/><circle cx="167" cy="62" r="5" fill="#fff" stroke="none"/></g><g transform="translate(235 38) scale(.82)" stroke="#613b2a" stroke-width="5"><path d="M30 88 Q49 65 77 77 L105 93 L117 117 Q92 130 69 111 L43 108Z" fill="#c18450"/><path d="M98 91 Q113 65 130 72 L148 87 L137 103 L111 105Z" fill="#c98d59"/><path d="M135 80 Q152 61 169 77 L166 93 L145 99Z" fill="#c98d59"/><path d="M144 72 Q139 47 123 42 M151 73 Q164 49 179 48 M124 44 L115 30 M179 48 L190 35" fill="none"/><path d="M54 108 L47 151 M80 111 L84 151 M112 105 L118 148" fill="none" stroke-width="7"/><path d="M143 82 Q154 70 165 82" fill="none" stroke="#fff" stroke-width="9"/><circle cx="158" cy="84" r="4" fill="#1b1a1e" stroke="none"/><circle cx="174" cy="98" r="8" fill="#d7192d"/><path d="M145 72 Q151 57 166 63 L171 72Z" fill="#e30613"/><path d="M144 72 L171 73" stroke="#fff" stroke-width="6"/><circle cx="167" cy="62" r="5" fill="#fff" stroke="none"/></g><path d="M18 151 Q95 177 204 154 L231 137 Q249 127 267 145 L249 165 Q161 194 57 173 Q31 168 18 151Z" fill="url(#sleighRed)" stroke="#72101a" stroke-width="5"/><path d="M35 179 Q123 207 239 174 Q264 166 275 151" fill="none" stroke="#d5a02c" stroke-width="7"/><path d="M65 104h35v31H65z" fill="#ffdf48" stroke="#8e1720" stroke-width="3"/><path d="M82 104v31M65 116h35" stroke="#e30613" stroke-width="5"/><path d="M111 116h30v25h-30z" fill="#fff" stroke="#8e1720" stroke-width="3"/><path d="M126 116v25M111 127h30" stroke="#e30613" stroke-width="4"/><path d="M132 100 Q141 70 173 73 Q201 77 210 111 L199 151 L145 150 L124 123Z" fill="#d7192d" stroke="#8f0c1d" stroke-width="5"/><path d="M145 141 Q171 153 200 139" fill="none" stroke="#fff" stroke-width="12"/><circle cx="170" cy="61" r="24" fill="#efbd91" stroke="#9b6045" stroke-width="3"/><path d="M148 57 Q150 21 190 31 Q208 38 207 56 L164 54Z" fill="#e30613" stroke="#9f0718" stroke-width="4"/><path d="M148 55 Q176 64 207 54" fill="none" stroke="#fff" stroke-width="12"/><circle cx="207" cy="31" r="9" fill="#fff"/><path d="M150 77 Q168 111 195 78 Q190 110 170 111 Q153 102 150 77Z" fill="#fff" stroke="#e7e2dc" stroke-width="3"/><circle cx="177" cy="61" r="3.5" fill="#1b1a1e"/><path d="M181 73 Q188 79 194 72" fill="none" stroke="#8c3e32" stroke-width="3"/><path d="M199 111 Q222 120 230 105" fill="none" stroke="#efbd91" stroke-width="10"/><path d="M225 104 L235 96" fill="none" stroke="#fff" stroke-width="9"/><path d="M300 35l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffdf48"/><path d="M222 32l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffdf48"/></g></svg>`
   document.body.appendChild(layer);
   const decor = ['🎁','🍬','🍭','❄️','⭐','🎄','✨','🍫'];
   for (let i=0;i<27;i++) {
