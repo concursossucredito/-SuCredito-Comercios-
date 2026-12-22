@@ -5,74 +5,84 @@
   const layer = document.createElement('div');
   layer.id = 'navidadOverlay';
   layer.setAttribute('aria-hidden','true');
-  layer.innerHTML = `<svg class="navidadSanta" viewBox="0 0 1000 360" role="presentation" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="sleighRed" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#fa5145"/><stop offset=".55" stop-color="#d7192d"/><stop offset="1" stop-color="#a80d22"/></linearGradient>
-    <linearGradient id="santaRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f34a43"/><stop offset="1" stop-color="#bd1028"/></linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe36b"/><stop offset="1" stop-color="#d99a19"/></linearGradient>
-  </defs>
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- riendas -->
-    <path d="M510 176 C625 125 696 132 785 151" fill="none" stroke="#49342e" stroke-width="7"/>
-    <path d="M506 190 C625 153 701 164 792 179" fill="none" stroke="#49342e" stroke-width="5"/>
-    <!-- reno -->
-    <g transform="translate(690 42)">
-      <path d="M90 111 C125 69 195 68 243 101 L278 135 C294 153 286 184 263 194 L197 204 C154 205 118 180 90 151Z" fill="#c96b37" stroke="#743d2b" stroke-width="7"/>
-      <path d="M244 115 C263 83 298 65 337 79 L370 102 L356 137 L307 151 L272 147Z" fill="#d77a42" stroke="#743d2b" stroke-width="7"/>
-      <path d="M348 99 Q372 82 392 97 L399 119 Q380 135 354 128Z" fill="#f0bd91" stroke="#743d2b" stroke-width="6"/>
-      <path d="M274 85 Q255 40 270 13 M282 81 Q300 38 321 28 M269 18 L252 2 M321 29 L338 8" fill="none" stroke="#49352d" stroke-width="10"/>
-      <path d="M290 80 Q302 50 315 48 M314 48 L328 31" fill="none" stroke="#49352d" stroke-width="7"/>
-      <path d="M116 184 L102 277 Q99 294 117 296 L129 294 L155 200 M211 194 L225 274 Q229 292 246 289 L256 284 L248 188 M275 183 L305 257 Q312 275 329 267 L337 259 L306 164" fill="#c96b37" stroke="#743d2b" stroke-width="8"/>
-      <path d="M99 291 L127 291 L126 305 L100 305Z M226 284 L253 282 L260 296 L231 301Z M309 261 L335 252 L345 265 L319 276Z" fill="#282b2b" stroke="#282b2b" stroke-width="4"/>
-      <path d="M126 117 Q154 97 180 111 M151 145 Q176 156 196 145" fill="none" stroke="#f5c29a" stroke-width="7"/>
-      <path d="M286 105 Q299 91 314 102" fill="none" stroke="#422d27" stroke-width="7"/>
-      <circle cx="316" cy="111" r="6" fill="#241e1d" stroke="none"/>
-      <circle cx="390" cy="119" r="12" fill="#d7192d" stroke="#a80d22" stroke-width="4"/>
-      <path d="M270 157 Q299 176 329 156 L347 166 Q326 191 290 187Z" fill="#d7192d" stroke="#8e1424" stroke-width="5"/>
-      <circle cx="339" cy="173" r="9" fill="url(#gold)" stroke="#9c6715" stroke-width="3"/>
-      <path d="M162 102 Q177 91 190 101 M185 101 Q198 91 208 102" fill="none" stroke="#f1c79f" stroke-width="5"/>
-    </g>
-    <!-- trineo y patines -->
-    <path d="M56 235 Q155 277 294 242 L363 206 Q390 194 414 216 L388 249 Q267 310 112 275 Q72 265 56 235Z" fill="url(#sleighRed)" stroke="#8d1020" stroke-width="8"/>
-    <path d="M76 263 Q184 316 331 269 Q382 252 405 218" fill="none" stroke="url(#gold)" stroke-width="13"/>
-    <path d="M89 302 Q209 347 369 299 Q424 282 447 237" fill="none" stroke="#293b43" stroke-width="12"/>
-    <path d="M89 302 Q209 347 369 299 Q424 282 447 237" fill="none" stroke="#d9a52d" stroke-width="5"/>
-    <path d="M116 230 Q95 201 110 175 L132 145" fill="none" stroke="#f5bd32" stroke-width="13"/>
-    <!-- bolsa y regalos -->
-    <path d="M96 160 Q82 107 130 92 Q184 77 228 119 L257 169 L236 199 L116 194Z" fill="#202a2c" stroke="#111b20" stroke-width="8"/>
-    <path d="M117 119 Q164 139 235 120" fill="none" stroke="#5a4540" stroke-width="7"/>
-    <path d="M139 87 L184 53 L220 91 L207 135 L148 130Z" fill="#e7a51f" stroke="#8e5d13" stroke-width="6"/>
-    <path d="M184 53 L185 131 M139 104 L218 101" stroke="#d7192d" stroke-width="9"/>
-    <path d="M174 54 Q145 24 136 47 Q132 68 184 67 Q216 28 197 25 Q180 23 174 54Z" fill="none" stroke="#d7192d" stroke-width="7"/>
-    <path d="M215 101 L255 72 L289 107 L278 145 L226 145Z" fill="#e03c37" stroke="#8f1520" stroke-width="6"/>
-    <path d="M252 74 L251 145 M216 119 L282 116" stroke="#f6d75c" stroke-width="8"/>
-    <path d="M244 75 Q226 49 215 65 Q209 83 251 86 Q282 54 264 49 Q249 46 244 75Z" fill="none" stroke="#f6d75c" stroke-width="7"/>
-    <!-- Papá Noel -->
-    <path d="M278 165 Q288 119 339 113 Q393 111 423 151 L445 220 Q413 249 336 237 Q287 226 269 199Z" fill="url(#santaRed)" stroke="#8f1022" stroke-width="8"/>
-    <path d="M290 200 Q351 225 431 201 L441 224 Q359 256 281 220Z" fill="#fff4df" stroke="#e1d4c4" stroke-width="5"/>
-    <path d="M349 142 L368 207" stroke="#f9e5c6" stroke-width="11"/>
-    <rect x="354" y="177" width="38" height="27" rx="5" fill="#252728" stroke="#e4b13b" stroke-width="6"/>
-    <rect x="367" y="183" width="12" height="14" rx="2" fill="url(#gold)"/>
-    <path d="M302 174 Q277 186 263 211 L280 226 Q315 215 333 193" fill="#d7192d" stroke="#8f1022" stroke-width="8"/>
-    <path d="M261 210 Q251 225 270 236 Q287 243 299 224 L284 207Z" fill="#fff2dc" stroke="#dfd4c8" stroke-width="5"/>
-    <path d="M411 166 Q448 168 461 190 L447 208 Q423 199 405 190" fill="#d7192d" stroke="#8f1022" stroke-width="8"/>
-    <path d="M447 190 Q465 190 469 208 Q465 225 446 218 L434 204Z" fill="#efbd91" stroke="#9b6045" stroke-width="5"/>
-    <path d="M292 111 Q288 68 327 51 Q369 33 402 62 Q424 81 409 119 L387 142 L318 139Z" fill="#efbd91" stroke="#9b6045" stroke-width="6"/>
-    <path d="M299 104 Q304 61 349 56 Q393 51 414 85 Q419 100 410 111 Q386 96 367 105 Q342 120 299 104Z" fill="#e6e0d5" stroke="#cfc7ba" stroke-width="5"/>
-    <path d="M294 82 Q281 37 322 17 Q373 -3 411 28 Q432 48 414 82 Q384 62 351 76 Q322 88 294 82Z" fill="url(#santaRed)" stroke="#9f1020" stroke-width="7"/>
-    <path d="M294 81 Q348 99 414 77" fill="none" stroke="#fff4df" stroke-width="17"/>
-    <circle cx="414" cy="30" r="17" fill="#fff4df" stroke="#e1d7ca" stroke-width="5"/>
-    <path d="M316 120 Q335 150 366 125 Q360 164 336 164 Q316 151 316 120Z" fill="#fff8eb" stroke="#e5ddd2" stroke-width="5"/>
-    <path d="M350 126 Q365 117 379 126 Q367 139 350 126Z" fill="#fff8eb"/>
-    <circle cx="354" cy="101" r="5" fill="#29201e" stroke="none"/>
-    <path d="M368 116 Q380 124 391 113" fill="none" stroke="#8d4638" stroke-width="5"/>
-    <path d="M383 129 Q401 138 411 122" fill="none" stroke="#fff8eb" stroke-width="12"/>
-    <path d="M306 150 Q326 168 347 153" fill="none" stroke="#fff8eb" stroke-width="10"/>
-    <!-- detalles festivos -->
-    <path d="M174 225 l7 15 16 6-16 6-7 15-6-15-16-6 16-6Z" fill="#fff2c2"/>
-    <path d="M223 239 l4 9 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#fff2c2"/>
-    <path d="M325 26 l4 9 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#ffe06a"/>
-  </g></svg>`;
+  layer.innerHTML = `<svg class="navidadSanta" viewBox="0 0 925 260" role="presentation" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="cuerpo" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="250"><stop stop-color="#c8172c"/><stop offset="1" stop-color="#6d0716"/></linearGradient>
+<linearGradient id="cuerno" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="45"><stop stop-color="#c99321"/><stop offset="1" stop-color="#8c5a12"/></linearGradient>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe58a"/><stop offset=".5" stop-color="#e9b032"/><stop offset="1" stop-color="#b87d12"/></linearGradient>
+</defs>
+<path class="chispa" style="animation-delay:0.78s" opacity="0.95" fill="url(#oro)" d="M196 199Q197.98 206.02 205 208Q197.98 209.98 196 217Q194.02 209.98 187 208Q194.02 206.02 196 199Z"/><path class="chispa" style="animation-delay:0.67s" opacity="0.85" fill="url(#oro)" d="M168 185Q169.1 188.9 173 190Q169.1 191.1 168 195Q166.9 191.1 163 190Q166.9 188.9 168 185Z"/><path class="chispa" style="animation-delay:0.22s" opacity="0.8" fill="url(#oro)" d="M146 217Q147.54 222.46 153 224Q147.54 225.54 146 231Q144.46 225.54 139 224Q144.46 222.46 146 217Z"/><path class="chispa" style="animation-delay:0.67s" opacity="0.7" fill="url(#oro)" d="M114 198Q114.88 201.12 118 202Q114.88 202.88 114 206Q113.12 202.88 110 202Q113.12 201.12 114 198Z"/><path class="chispa" style="animation-delay:0.22s" opacity="0.65" fill="url(#oro)" d="M92 226Q93.32 230.68 98 232Q93.32 233.32 92 238Q90.68 233.32 86 232Q90.68 230.68 92 226Z"/><path class="chispa" style="animation-delay:0.89s" opacity="0.5" fill="url(#oro)" d="M62 209.5Q62.77 212.23 65.5 213Q62.77 213.77 62 216.5Q61.23 213.77 58.5 213Q61.23 212.23 62 209.5Z"/><path class="chispa" style="animation-delay:0.22s" opacity="0.4" fill="url(#oro)" d="M38 231.5Q38.99 235.01 42.5 236Q38.99 236.99 38 240.5Q37.01 236.99 33.5 236Q37.01 235.01 38 231.5Z"/><path class="chispa" style="animation-delay:0.22s" opacity="0.6" fill="url(#oro)" d="M128 175Q128.66 177.34 131 178Q128.66 178.66 128 181Q127.34 178.66 125 178Q127.34 177.34 128 175Z"/><path class="chispa" style="animation-delay:0.78s" opacity="0.3" fill="url(#oro)" d="M16 218Q16.66 220.34 19 221Q16.66 221.66 16 224Q15.34 221.66 13 221Q15.34 220.34 16 218Z"/>
+<g fill="url(#cuerpo)">
+<!-- riendas -->
+<path d="M335 143Q440 190 542 156Q622 170 697 132Q778 144 852 106" fill="none" stroke="url(#oro)" stroke-width="2.6"/>
+<!-- renos -->
+<g transform="translate(405 74)">
+<path d="M38 88C44 76 62 73 82 77C98 80 112 79 122 70C130 60 135 47 145 41C149 37 154 36 159 38L177 48C182 51 181 58 175 59L161 58C156 59 152 63 150 69C147 82 141 96 128 103C112 110 90 106 72 108C58 110 45 108 39 101C36 97 36 92 38 88Z"/>
+<path d="M40 88C32 86 28 79 29 73C35 74 41 79 46 83Z"/>
+<path d="M146 42C139 39 134 33 134 28C142 28 149 33 153 39Z"/>
+<g fill="none" stroke="url(#cuerno)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M153 38C150 24 139 17 126 14C116 11 110 6 108 1" stroke-width="4.2"/>
+<path d="M145 23C146 14 143 8 138 3M128 15C122 21 114 22 108 19M157 38C160 24 169 18 180 14M165 23C163 15 165 9 169 5" stroke-width="3.2"/></g>
+<g fill="none" stroke="url(#cuerpo)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M124 96L150 110L176 104" stroke-width="8"/><path d="M176 104L186 108" stroke-width="5.5"/>
+<path d="M115 101L134 123L126 141" stroke-width="7"/><path d="M126 141L129 149" stroke-width="5"/>
+<path d="M52 98L28 115L6 112" stroke-width="9"/><path d="M6 112L1 117" stroke-width="5.5"/>
+<path d="M66 102L55 126L32 137" stroke-width="7.5"/><path d="M32 137L29 144" stroke-width="5"/></g>
+<circle cx="163" cy="47" r="2.3" fill="#ffe9a8"/>
+<path d="M126 70C131 83 140 89 148 88" fill="none" stroke="url(#oro)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="137" cy="87" r="3.6" fill="url(#oro)"/>
+</g>
+<g transform="translate(560 50)">
+<path d="M38 88C44 76 62 73 82 77C98 80 112 79 122 70C130 60 135 47 145 41C149 37 154 36 159 38L177 48C182 51 181 58 175 59L161 58C156 59 152 63 150 69C147 82 141 96 128 103C112 110 90 106 72 108C58 110 45 108 39 101C36 97 36 92 38 88Z"/>
+<path d="M40 88C32 86 28 79 29 73C35 74 41 79 46 83Z"/>
+<path d="M146 42C139 39 134 33 134 28C142 28 149 33 153 39Z"/>
+<g fill="none" stroke="url(#cuerno)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M153 38C150 24 139 17 126 14C116 11 110 6 108 1" stroke-width="4.2"/>
+<path d="M145 23C146 14 143 8 138 3M128 15C122 21 114 22 108 19M157 38C160 24 169 18 180 14M165 23C163 15 165 9 169 5" stroke-width="3.2"/></g>
+<g fill="none" stroke="url(#cuerpo)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M124 96L150 110L176 104" stroke-width="8"/><path d="M176 104L186 108" stroke-width="5.5"/>
+<path d="M115 101L134 123L126 141" stroke-width="7"/><path d="M126 141L129 149" stroke-width="5"/>
+<path d="M52 98L28 115L6 112" stroke-width="9"/><path d="M6 112L1 117" stroke-width="5.5"/>
+<path d="M66 102L55 126L32 137" stroke-width="7.5"/><path d="M32 137L29 144" stroke-width="5"/></g>
+<circle cx="163" cy="47" r="2.3" fill="#ffe9a8"/>
+<path d="M126 70C131 83 140 89 148 88" fill="none" stroke="url(#oro)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="137" cy="87" r="3.6" fill="url(#oro)"/>
+</g>
+<g transform="translate(715 24)">
+<path d="M38 88C44 76 62 73 82 77C98 80 112 79 122 70C130 60 135 47 145 41C149 37 154 36 159 38L177 48C182 51 181 58 175 59L161 58C156 59 152 63 150 69C147 82 141 96 128 103C112 110 90 106 72 108C58 110 45 108 39 101C36 97 36 92 38 88Z"/>
+<path d="M40 88C32 86 28 79 29 73C35 74 41 79 46 83Z"/>
+<path d="M146 42C139 39 134 33 134 28C142 28 149 33 153 39Z"/>
+<g fill="none" stroke="url(#cuerno)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M153 38C150 24 139 17 126 14C116 11 110 6 108 1" stroke-width="4.2"/>
+<path d="M145 23C146 14 143 8 138 3M128 15C122 21 114 22 108 19M157 38C160 24 169 18 180 14M165 23C163 15 165 9 169 5" stroke-width="3.2"/></g>
+<g fill="none" stroke="url(#cuerpo)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M124 96L150 110L176 104" stroke-width="8"/><path d="M176 104L186 108" stroke-width="5.5"/>
+<path d="M115 101L134 123L126 141" stroke-width="7"/><path d="M126 141L129 149" stroke-width="5"/>
+<path d="M52 98L28 115L6 112" stroke-width="9"/><path d="M6 112L1 117" stroke-width="5.5"/>
+<path d="M66 102L55 126L32 137" stroke-width="7.5"/><path d="M32 137L29 144" stroke-width="5"/></g>
+<circle cx="163" cy="47" r="2.3" fill="#ffe9a8"/>
+<path d="M126 70C131 83 140 89 148 88" fill="none" stroke="url(#oro)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="137" cy="87" r="3.6" fill="url(#oro)"/>
+</g>
+<circle cx="896" cy="75" r="11" fill="#ff3b30" opacity=".28"/><circle cx="896" cy="75" r="5" fill="#ff3b30"/>
+<!-- bolsa -->
+<path d="M217 155C197 138 196 104 219 88C229 81 238 80 243 76L234 62C244 66 249 63 256 57C254 68 257 71 263 73L255 80C278 91 290 116 281 150Z"/>
+<path d="M238 77L261 80" stroke="url(#oro)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<!-- Papá Noel -->
+<path d="M270 160C266 133 273 109 292 101C308 95 322 101 326 112C340 122 349 134 360 135L364 147C345 152 329 144 317 134C321 144 322 154 319 164Z"/>
+<circle cx="304" cy="87" r="15"/>
+<path d="M289 83C287 63 303 55 319 61C312 62 309 66 318 77C303 72 295 75 289 83Z"/>
+<path d="M290 82Q304 71 320 78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="321" cy="61" r="5.5" fill="#fff"/>
+<path d="M309 90C318 87 324 90 327 94C326 108 317 119 302 116C296 112 297 103 303 100Z" fill="#fff"/>
+<circle cx="362" cy="141" r="7" fill="#3a0a10"/><path d="M355 133L358 149" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<!-- trineo -->
+<path d="M192 116C184 133 188 147 204 153C226 161 258 148 286 150C310 152 322 160 336 148C344 141 345 128 357 126C368 125 371 137 363 141C359 143 355 139 358 136C352 135 351 143 350 150C345 176 326 192 297 194L232 194C200 192 180 172 178 147C177 132 182 122 192 116Z"/>
+<path d="M188 143C200 169 226 178 263 173C292 169 317 179 341 157" fill="none" stroke="url(#oro)" stroke-width="4" stroke-linecap="round"/>
+<g fill="none" stroke="url(#oro)" stroke-linecap="round">
+<path d="M228 192L220 213M305 192L314 213" stroke-width="5"/>
+<path d="M184 208C196 218 214 215 232 215L324 215C352 215 366 202 364 188C362 177 347 178 348 188" stroke-width="6"/></g>
+</g></svg>`;
   document.body.appendChild(layer);
   const decor = ['🎁','🍬','🍭','❄️','⭐','🎄','✨','🍫'];
   for (let i=0;i<27;i++) {
