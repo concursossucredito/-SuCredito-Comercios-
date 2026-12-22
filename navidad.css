@@ -7,8 +7,8 @@
 @media(max-width:600px){.navidadSanta{top:95px;width:205px;animation-duration:9s}.navidadParticula{font-size:calc(var(--s)*.82)}}
 @media(prefers-reduced-motion:reduce){.navidadSanta,.navidadParticula{animation:none!important;display:none!important}}
 
-/* Gorritos navideños en algunas tarjetas de comercios */
+/* Gorrito clásico: copa roja inclinada, borde blanco mullido y pompón */
 .merchant.navidadConGorro{position:relative;overflow:visible}
-.merchant.navidadConGorro:before{content:"";position:absolute;z-index:2;top:-13px;right:22px;width:35px;height:24px;background:linear-gradient(145deg,#f02b35,#b90920);border:2px solid #991020;border-radius:90% 8% 0 0;transform:rotate(24deg);box-shadow:0 2px 3px #1b1a1e20;pointer-events:none}
-.merchant.navidadConGorro:after{content:"";position:absolute;z-index:3;top:5px;right:16px;width:43px;height:9px;border-radius:8px;background:#fff;border:1px solid #e8e4df;box-shadow:0 2px 3px #1b1a1e18;transform:rotate(24deg);pointer-events:none}
-.merchant.navidadConGorro .merchantInfo:after{content:"";position:absolute;top:-18px;right:12px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #1b1a1e25;pointer-events:none}
+.merchant.navidadConGorro:before{content:"";position:absolute;z-index:4;top:-24px;right:13px;width:62px;height:43px;background:linear-gradient(155deg,#f0443e 0%,#d7192d 55%,#a90d22 100%);clip-path:polygon(2% 72%,13% 36%,35% 13%,66% 0,83% 17%,100% 76%,78% 61%,63% 43%,49% 78%,28% 100%);transform:rotate(9deg);filter:drop-shadow(1px 2px 1px #1b1a1e35);pointer-events:none}
+.merchant.navidadConGorro:after{content:"";position:absolute;z-index:5;top:5px;right:9px;width:58px;height:12px;border-radius:55% 45% 48% 52%;background:radial-gradient(circle at 96% 2%,#fff 0 5px,#e8e5df 5.5px 6px,transparent 6.5px),linear-gradient(180deg,#fff 0%,#f5f2ec 100%);border:1px solid #e4dfd7;box-shadow:0 2px 3px #1b1a1e20;transform:rotate(-17deg);pointer-events:none}
+@media(max-width:600px){.merchant.navidadConGorro:before{top:-20px;right:10px;width:53px;height:37px}.merchant.navidadConGorro:after{top:4px;right:7px;width:50px;height:11px}}
