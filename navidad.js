@@ -98,3 +98,64 @@
   }
   window.setTimeout(()=>layer.remove(),23000);
 })();
+
+/* Papá Noel que se asoma cada tanto: con lupa o con la bolsa de regalos */
+(() => {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const PRIMERA = 45000, CADA = 120000; // primera aparición y repetición, en milisegundos
+  const dibujos = [`<svg viewBox="0 0 250 260" xmlns="http://www.w3.org/2000/svg"><path d="M42 260C44 190 66 152 120 150C174 152 196 190 198 260Z" fill="#c4152b"/>
+<path d="M108 160H132L134 260H106Z" fill="#f7f4ee"/>
+<path d="M45 228Q120 242 195 228L197 250Q120 264 43 250Z" fill="#26211f"/><rect x="103" y="229" width="34" height="28" rx="5" fill="none" stroke="#f0b93a" stroke-width="7"/><ellipse cx="120" cy="100" rx="47" ry="46" fill="#f4c29c"/>
+<path d="M72 100C62 130 66 160 82 168C84 182 100 188 108 182C114 194 130 194 136 182C148 188 162 178 160 166C176 156 178 128 168 100C160 122 146 118 120 118C94 118 80 122 72 100Z" fill="#fff"/>
+<path d="M88 156Q96 168 108 170M152 154Q146 166 134 170" stroke="#e3ddd3" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M108 135Q120 148 132 135Z" fill="#8e2230"/>
+<path d="M120 126C108 114 86 120 78 140C94 144 112 140 120 130C128 140 146 144 162 140C154 120 132 114 120 126Z" fill="#fff" stroke="#e3ddd3" stroke-width="2"/>
+<circle cx="88" cy="112" r="10" fill="#ee8f80" opacity=".55"/><circle cx="152" cy="112" r="10" fill="#ee8f80" opacity=".55"/>
+<ellipse cx="120" cy="115" rx="12" ry="10" fill="#e9967a"/>
+<circle cx="101" cy="96" r="5" fill="#2b1d18"/><circle cx="103" cy="94" r="1.6" fill="#fff"/>
+<circle cx="139" cy="96" r="5" fill="#2b1d18"/><circle cx="141" cy="94" r="1.6" fill="#fff"/>
+<path d="M90 85Q101 77 112 84M128 84Q139 77 150 85" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M74 72C78 38 104 16 136 16C168 16 184 42 188 76L172 82C170 62 162 52 152 50C164 56 168 66 168 74Z" fill="#c4152b"/>
+<rect x="68" y="62" width="104" height="21" rx="10.5" fill="#fff" stroke="#e3ddd3" stroke-width="2"/>
+<circle cx="182" cy="85" r="13" fill="#fff" stroke="#e3ddd3" stroke-width="2"/><path d="M60 200Q38 232 82 218" fill="none" stroke="#a90f24" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="217" r="14" fill="#2f6b47"/>
+<path d="M176 198Q216 206 196 152" fill="none" stroke="#a90f24" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="lupa"><path d="M178 124L196 156" stroke="#6b3f1d" stroke-width="12" stroke-linecap="round"/>
+<circle cx="155" cy="94" r="35" fill="#d8f0ff" opacity=".28"/>
+<circle cx="150" cy="95" r="16" fill="#fff"/><circle cx="150" cy="96" r="10" fill="#2b1d18"/><circle cx="154" cy="92" r="3.5" fill="#fff"/>
+<circle cx="155" cy="94" r="35" fill="none" stroke="#e9b032" stroke-width="8"/>
+<path d="M133 78Q142 66 156 66" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<circle cx="195" cy="152" r="15" fill="#2f6b47"/></svg>`, `<svg viewBox="0 0 250 260" xmlns="http://www.w3.org/2000/svg"><g><path d="M150 132C150 96 182 82 200 92L196 70Q210 80 224 68L218 94C246 112 246 176 226 214C206 240 160 232 150 204Z" fill="#8a5a2b"/>
+<path d="M194 93L222 95" stroke="#f0b93a" stroke-width="7" stroke-linecap="round"/>
+<g transform="rotate(-18 176 80)"><rect x="160" y="66" width="30" height="30" rx="3" fill="#1f8a55"/><path d="M175 66V96M160 80H190" stroke="#ffd65a" stroke-width="5"/></g>
+<g transform="rotate(14 220 118)"><rect x="207" y="104" width="28" height="28" rx="3" fill="#e9b032"/><path d="M221 104V132M207 118H235" stroke="#c4152b" stroke-width="5"/></g></g><path d="M42 260C44 190 66 152 120 150C174 152 196 190 198 260Z" fill="#c4152b"/>
+<path d="M108 160H132L134 260H106Z" fill="#f7f4ee"/>
+<path d="M45 228Q120 242 195 228L197 250Q120 264 43 250Z" fill="#26211f"/><rect x="103" y="229" width="34" height="28" rx="5" fill="none" stroke="#f0b93a" stroke-width="7"/><ellipse cx="120" cy="100" rx="47" ry="46" fill="#f4c29c"/>
+<path d="M72 100C62 130 66 160 82 168C84 182 100 188 108 182C114 194 130 194 136 182C148 188 162 178 160 166C176 156 178 128 168 100C160 122 146 118 120 118C94 118 80 122 72 100Z" fill="#fff"/>
+<path d="M88 156Q96 168 108 170M152 154Q146 166 134 170" stroke="#e3ddd3" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M108 135Q120 148 132 135Z" fill="#8e2230"/>
+<path d="M120 126C108 114 86 120 78 140C94 144 112 140 120 130C128 140 146 144 162 140C154 120 132 114 120 126Z" fill="#fff" stroke="#e3ddd3" stroke-width="2"/>
+<circle cx="88" cy="112" r="10" fill="#ee8f80" opacity=".55"/><circle cx="152" cy="112" r="10" fill="#ee8f80" opacity=".55"/>
+<ellipse cx="120" cy="115" rx="12" ry="10" fill="#e9967a"/>
+<circle cx="101" cy="96" r="5" fill="#2b1d18"/><circle cx="103" cy="94" r="1.6" fill="#fff"/>
+<circle cx="139" cy="96" r="5" fill="#2b1d18"/><circle cx="141" cy="94" r="1.6" fill="#fff"/>
+<path d="M90 85Q101 77 112 84M128 84Q139 77 150 85" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M74 72C78 38 104 16 136 16C168 16 184 42 188 76L172 82C170 62 162 52 152 50C164 56 168 66 168 74Z" fill="#c4152b"/>
+<rect x="68" y="62" width="104" height="21" rx="10.5" fill="#fff" stroke="#e3ddd3" stroke-width="2"/>
+<circle cx="182" cy="85" r="13" fill="#fff" stroke="#e3ddd3" stroke-width="2"/><path d="M176 190Q198 178 182 152" fill="none" stroke="#a90f24" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="178" cy="147" r="15" fill="#2f6b47"/>
+<g class="saludo"><path d="M62 194Q24 190 28 142" fill="none" stroke="#a90f24" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 141L58 137" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+<g fill="#2f6b47"><circle cx="30" cy="120" r="17"/><path d="M42 122Q56 108 50 104Q42 102 34 114Z" stroke="#2f6b47" stroke-width="6" stroke-linejoin="round"/></g></g></svg>`];
+  let turno = 0;
+  const asomar = () => {
+    if (!document.hidden) {
+      const caja = document.createElement('div');
+      caja.className = 'navidadAsoma';
+      caja.setAttribute('aria-hidden','true');
+      caja.innerHTML = dibujos[turno++ % dibujos.length];
+      caja.addEventListener('animationend', e => { if (e.target === caja) caja.remove(); });
+      document.body.appendChild(caja);
+    }
+    window.setTimeout(asomar, CADA);
+  };
+  window.setTimeout(asomar, PRIMERA);
+})();
