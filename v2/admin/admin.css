@@ -155,3 +155,5 @@ main{display:block;width:min(1160px,calc(100% - 32px));max-width:100%;min-width:
 #campaignCategoryWrap[hidden],#campaignExternalWrap[hidden]{display:none!important}
 #campaignExternalWrap input{width:100%;min-width:0}
 .campaignForm{align-items:end}
+
+.analyticsCampaignSearch{display:block;margin:0 0 12px;font-size:12px;font-weight:800;color:var(--ink)}.analyticsCampaignSearch input{display:block;width:100%;margin-top:7px;border:2px solid #d8d4c8;background:#fff;padding:13px 14px;font-size:14px}.analyticsCampaignSearch input:focus{outline:2px solid var(--y);outline-offset:1px;border-color:var(--ink)}
